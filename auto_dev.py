@@ -47,17 +47,29 @@ def is_command_allowed(command: str):
 def read_project_context():
     context = ""
 
-    for root, _, files in os.walk("."):
-        for file in files:
-            if file.endswith(".py"):
-                with open(os.path.join(root, file), "r", encoding="utf-8") as f:
-                    context += f"\n\nFILE: {file}\n"
-                    context += f.read()
+    EXCLUDED_DIRS = {".venv", ".git", "__pycache__"}
 
+    for root, dirs, files in os.walk("."):
+        # Remove excluded dirs from traversal
+        dirs[:] = [d for d in dirs if d not in EXCLUDED_DIRS]
+
+        for file in files:
+            if file.endswith(".py") or file == ".gitignore" or file == "requirements.txt":
+                try:
+                    with open(os.path.join(root, file), "r", encoding="utf-8") as f:
+                        context += f"\n\nFILE: {file}\n"
+                        context += f.read()
+                except:
+                    pass
+
+    # Add logs safely
     if os.path.exists("logs/command_logs.json"):
-        with open("logs/command_logs.json", "r", encoding="utf-8") as f:
-            context += "\n\nLOGS:\n"
-            context += f.read()
+        try:
+            with open("logs/command_logs.json", "r", encoding="utf-8") as f:
+                context += "\n\nLOGS:\n"
+                context += f.read()
+        except:
+            pass
 
     return context
 

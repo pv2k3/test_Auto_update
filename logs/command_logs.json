@@ -1,0 +1,16 @@
+[
+    {
+        "input_cmd": "pip install requests",
+        "stdout": "Requirement already satisfied: requests in d:\\work self\\ai control cmd\\.venv\\lib\\site-packages (2.32.5)\nRequirement already satisfied: charset_normalizer<4,>=2 in d:\\work self\\ai control cmd\\.venv\\lib\\site-packages (from requests) (3.4.4)\nRequirement already satisfied: idna<4,>=2.5 in d:\\work self\\ai control cmd\\.venv\\lib\\site-packages (from requests) (3.11)\nRequirement already satisfied: urllib3<3,>=1.21.1 in d:\\work self\\ai control cmd\\.venv\\lib\\site-packages (from requests) (2.6.3)\nRequirement already satisfied: certifi>=2017.4.17 in d:\\work self\\ai control cmd\\.venv\\lib\\site-packages (from requests) (2026.1.4)",
+        "stderr": "[notice] A new release of pip is available: 24.0 -> 26.0.1\n[notice] To update, run: python.exe -m pip install --upgrade pip",
+        "return_code": 0,
+        "executed_at": "2026-02-06 23:03:41"
+    },
+    {
+        "input_cmd": "python -c 'import requests; print(requests.get(\"https://www.google.com\").status_code)'",
+        "stdout": "",
+        "stderr": "File \"<string>\", line 1\n    'import\n    ^\nSyntaxError: unterminated string literal (detected at line 1)",
+        "return_code": 1,
+        "executed_at": "2026-02-06 23:03:43"
+    }
+]
