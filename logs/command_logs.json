@@ -12,5 +12,47 @@
         "stderr": "File \"<string>\", line 1\n    'import\n    ^\nSyntaxError: unterminated string literal (detected at line 1)",
         "return_code": 1,
         "executed_at": "2026-02-06 23:03:43"
+    },
+    {
+        "input_cmd": "git add .",
+        "stdout": "",
+        "stderr": "",
+        "return_code": 0,
+        "executed_at": "2026-02-06 23:03:43"
+    },
+    {
+        "input_cmd": "git commit -m \"AI iteration 1\"",
+        "stdout": "[master 09f2d10] AI iteration 1\n 5 files changed, 92 insertions(+), 31 deletions(-)\n create mode 100644 __pycache__/llm_engine.cpython-311.pyc\n create mode 100644 __pycache__/run_cmd.cpython-311.pyc\n create mode 100644 logs/command_logs.json",
+        "stderr": "",
+        "return_code": 0,
+        "executed_at": "2026-02-06 23:03:43"
+    },
+    {
+        "input_cmd": "route print > routes.txt",
+        "stdout": "",
+        "stderr": "",
+        "return_code": 0,
+        "executed_at": "2026-02-06 23:03:43"
+    },
+    {
+        "input_cmd": "powershell -Command \"Get-Content routes.txt | Select-String '^[ ]*[0-9]' | Select-Object -First 10 | ForEach-Object { ($_ -split '\\s+')[0] } | Set-Content ip_list.txt\"",
+        "stdout": "",
+        "stderr": "",
+        "return_code": 0,
+        "executed_at": "2026-02-06 23:03:43"
+    },
+    {
+        "input_cmd": "powershell -Command \"Get-Content ip_list.txt | ForEach-Object { ping -n 1 $_ }\"",
+        "stdout": "IP address must be specified.\nIP address must be specified.\nIP address must be specified.\nIP address must be specified.\nIP address must be specified.\nIP address must be specified.\nIP address must be specified.\nIP address must be specified.\nIP address must be specified.\nIP address must be specified.",
+        "stderr": "",
+        "return_code": 0,
+        "executed_at": "2026-02-06 23:03:44"
+    },
+    {
+        "input_cmd": "echo \"Fixing powershell ping command\"",
+        "stdout": "\"Fixing powershell ping command\"",
+        "stderr": "",
+        "return_code": 0,
+        "executed_at": "2026-02-06 23:03:47"
     }
 ]
